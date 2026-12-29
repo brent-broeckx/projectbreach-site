@@ -21,7 +21,7 @@ export function Hero() {
           <p className="lead">A single-player first-person shooter set inside a live game show. Tonight you are the contestant.</p>
           <div className="actions">
             <Download>Download the game</Download>
-            <a className="button ghost" href="./changelog.html">See what&rsquo;s new</a>
+            <a className="button ghost" href="./changelog">See what&rsquo;s new</a>
           </div>
           <BuildFacts />
         </div>

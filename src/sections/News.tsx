@@ -16,12 +16,12 @@ export function News() {
           <p className="news-date">{day(last.date)}</p>
           <h3>{last.title}</h3>
           <p>{last.summary}</p>
-          <a className="button dark" href="./changelog.html">Read the changelog</a>
+          <a className="button dark" href="./changelog">Read the changelog</a>
         </div>
         <ul>{top.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
       <ul className="news-older">
-        {older.slice(0, 3).map((u) => <li key={u.id}><a href={`./changelog.html#${u.id}`}><span>{day(u.date)}</span><strong>{u.title}</strong></a></li>)}
+        {older.slice(0, 3).map((u) => <li key={u.id}><a href={`./changelog#${u.id}`}><span>{day(u.date)}</span><strong>{u.title}</strong></a></li>)}
       </ul>
     </section>
   );

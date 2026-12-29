@@ -3,6 +3,9 @@ import game from "virtual:game";
 import { LINES, say, turn, usePresenter } from "./lib/presenter";
 import { day } from "./lib/changelog";
 
+// Old links and bookmarks still say .html. Keep that out of the address bar.
+if (/\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+
 const base = import.meta.env.BASE_URL;
 export const file = (path: string) => base + path;
 /** Every picture comes in two widths. */
@@ -28,15 +31,15 @@ export function Header({ home }: { home?: boolean }) {
     addEventListener("scroll", look, { passive: true });
     return () => removeEventListener("scroll", look);
   }, [home]);
-  const to = home ? "" : "./index.html";
+  const to = home ? "" : "./";
   return (
     <header className={`bar ${at}`}>
-      <a className="mark" href={home ? "#top" : "./index.html"}>Project Breach</a>
+      <a className="mark" href={home ? "#top" : "./"}>Project Breach</a>
       <nav aria-label="Main">
         <a href={`${to}#arena`}>The arena</a>
         <a href={`${to}#crew`}>The robots</a>
         <a href={`${to}#gear`}>Your gear</a>
-        <a href="./changelog.html" aria-current={home ? undefined : "page"}>What&rsquo;s new</a>
+        <a href="./changelog" aria-current={home ? undefined : "page"}>What&rsquo;s new</a>
       </nav>
       {home && (
         <button type="button" className="sound" aria-pressed={on} onClick={() => turn(!on)}>
@@ -59,7 +62,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <p>Project Breach is a single-player game in development. The pictures on this page are renders of the game&rsquo;s own models. Things will still change.</p>
-      <p><a href="./changelog.html">Changelog</a><a href="#top">Back to the top</a></p>
+      <p><a href="./changelog">Changelog</a><a href="#top">Back to the top</a></p>
     </footer>
   );
 }
