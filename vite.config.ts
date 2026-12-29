@@ -29,7 +29,7 @@ function game(): Plugin {
       if (source !== "\0" + id) return;
       const zip = newest();
       const url = process.env.DOWNLOAD_URL ?? (zip && `./download/${encodeURIComponent(zip.file)}`);
-      return `export default ${JSON.stringify(url ? { url, file: zip?.file ?? "", bytes: zip?.bytes ?? 0, date: zip ? new Date(zip.time).toISOString() : "" } : null)}`;
+      return `export default ${JSON.stringify(url ? { url, file: zip?.file ?? "", bytes: zip?.bytes ?? Number(process.env.DOWNLOAD_BYTES ?? 0), date: zip ? new Date(zip.time).toISOString() : process.env.DOWNLOAD_DATE ?? "" } : null)}`;
     },
     configureServer(server) {
       server.watcher.add(folder);

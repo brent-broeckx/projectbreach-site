@@ -27,6 +27,10 @@ Keep the zip in `download/`, because the size and date still come from it:
 $env:DOWNLOAD_URL = 'https://example.com/ProjectBreach.zip'; npm run build
 ```
 
+## Publishing
+
+A push to `main` builds and deploys the site to GitHub Pages. The download button there gives out the zip attached to the latest GitHub Release, so for a new version publish a release (for example `v0.1.1`) with the zip attached.
+
 ## The changelog
 
 One file per update in `changelog/`. [changelog/README.md](changelog/README.md) has a template to copy.
