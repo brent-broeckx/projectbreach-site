@@ -29,7 +29,7 @@ $env:DOWNLOAD_URL = 'https://example.com/ProjectBreach.zip'; npm run build
 
 ## Publishing
 
-A push to `main` builds and deploys the site to GitHub Pages. The download button there gives out the zip attached to the latest GitHub Release, so for a new version publish a release (for example `v0.1.1`) with the zip attached.
+A push to `main` builds and deploys the site to GitHub Pages. The download button there gives out the zip attached to the latest GitHub Release, so for a new version publish a release (for example `v0.1.1`) with the zip attached, then run the "Deploy website" workflow again (Actions tab) or push.
 
 ## The changelog
 
