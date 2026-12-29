@@ -48,16 +48,9 @@ npm run pictures              # turns art/out into the files the page loads
 `art/acres.py` builds the whole map: every model on the spot where the game puts it. The homes, crowd and pools come straight from the game's data files.
 The rest is copied from `Runtime/Acres*.cs`, so change it there too when the map changes. Add `test` for a quick small render: `blender -b --factory-startup -P art/arena.py -- air test-air full test haze`.
 
-## The 3D scene at the top
+## The top of the page
 
-It has to run on a laptop's built-in graphics, so two things are prepared as files:
-
-- `node tools/runner.mjs art/out/runner.glb public/model/runner.glb` makes the light versions of the flying camera.
-- `/tools/room.html` (open it from `npm run dev`) makes `public/model/room.bin`, the neon that the cameras reflect. Run it again after changing the strips in `src/scene/room.ts` or updating three.js.
-
-The scene lowers its own resolution when a computer can't keep up.
-`public/img/hero.webp` and `public/share.jpg` are captures of the 3D scene at the top, for browsers without WebGL and for link previews.
-`og:image` in both HTML files needs the full web address once the site has one.
+A still picture (`public/img/hero.webp`) with a light that follows the pointer. It was a live 3D scene, which was far too heavy for a web page.
 
 ## What stays off the site
 

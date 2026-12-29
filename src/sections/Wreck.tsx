@@ -15,7 +15,7 @@ const luck = (n: number) => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5; retu
 export function Wreck() {
   const ref = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   useGSAP(() => {
-    const c = canvas.current!, g = c.getContext("2d")!, small = innerWidth < 760, size = small ? 720 : 1280;
+    const c = canvas.current!, g = c.getContext("2d")!, size = 720;
     c.width = c.height = size;
     const film: HTMLImageElement[] = [], at = { f: calm ? 22 : 0 };
     let shown = -1;
@@ -29,7 +29,7 @@ export function Wreck() {
       g.clearRect(0, 0, size, size);
       g.drawImage(film[f], 0, 0, size, size);
     };
-    const load = (i: number) => { const im = new Image(); im.onload = () => { shown = -1; draw(); }; im.src = file(`img/wreck/${small ? "s" : "l"}${String(i).padStart(2, "0")}.webp`); film[i] = im; };
+    const load = (i: number) => { const im = new Image(); im.onload = () => { shown = -1; draw(); }; im.src = file(`img/wreck/s${String(i).padStart(2, "0")}.webp`); film[i] = im; };
     ScrollTrigger.create({ trigger: ref.current, start: "top bottom+=150%", once: true, onEnter: () => { if (calm) load(22); else for (let i = 0; i < FRAMES; i++) load(i); } });
     if (calm) return;
 
