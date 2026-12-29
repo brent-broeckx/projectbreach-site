@@ -1,0 +1,6 @@
+node_modules
+dist
+download/*.zip
+art/out
+art/cache
+__pycache__
