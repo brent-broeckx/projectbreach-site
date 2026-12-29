@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Download } from "../ui";
+import { posthog } from "../lib/posthog";
 
 /** The real prizes of the three commercial breaks, in the order the game offers them. */
 const BREAKS = [
@@ -20,13 +21,13 @@ export function Prizes() {
           <>
             <p className="prizes-step">{NTH[n]} break. Keep one.</p>
             <div className="cards" key={n}>
-              {BREAKS[n].map(([name, text], i) => <button key={name} type="button" onClick={() => setKept([...kept, i])}><strong>{name}</strong><span>{text}</span></button>)}
+              {BREAKS[n].map(([name, text], i) => <button key={name} type="button" onClick={() => { posthog.capture("prize_picked", { break_number: n + 1, prize_name: name }); setKept([...kept, i]); }}><strong>{name}</strong><span>{text}</span></button>)}
             </div>
           </>
         ) : (
           <div className="prizes-end">
             <p>{names[0]}, {names[1]} and {names[2]}.</p>
-            <div className="actions"><Download>Now do it with robots</Download><button type="button" className="button ghost" onClick={() => setKept([])}>Pick again</button></div>
+            <div className="actions"><Download>Now do it with robots</Download><button type="button" className="button ghost" onClick={() => { posthog.capture("prizes_restarted"); setKept([]); }}>Pick again</button></div>
           </div>
         )}
       </div>

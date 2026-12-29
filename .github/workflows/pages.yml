@@ -33,6 +33,10 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.published_at as $d | [.assets[] | select(.name | endswith(".zip"))][0] | select(.) | "DOWNLOAD_URL=\(.browser_download_url)\nDOWNLOAD_BYTES=\(.size)\nDOWNLOAD_DATE=\($d)"' >> "$GITHUB_ENV" || echo "No release yet"
       - run: npm run build
+        env:
+          # Public values: they end up in the page every visitor loads.
+          VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: phc_mRTJpBk3GVofzxKai8Qfh23HLnSvjqvkUMtp6yDYSyNy
+          VITE_PUBLIC_POSTHOG_HOST: https://eu.i.posthog.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

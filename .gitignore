@@ -4,3 +4,4 @@ download/*.zip
 art/out
 art/cache
 __pycache__
+.env

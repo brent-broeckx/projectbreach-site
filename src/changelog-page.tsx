@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import { posthog } from "./lib/posthog";
 import { day, updates, type Kind } from "./lib/changelog";
 import { BuildFacts, Download, Footer, Header } from "./ui";
 
@@ -23,7 +24,7 @@ function Page() {
           </div>
         </div>
         <div className="log-filter" role="group" aria-label="Show">
-          {KINDS.map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>)}
+          {KINDS.map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => { setKind(k); posthog.capture("changelog_filtered", { kind: k }); }}>{k}</button>)}
         </div>
         {list.map((u) => (
           <article key={u.id} id={u.id}>

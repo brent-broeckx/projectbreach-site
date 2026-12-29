@@ -1,6 +1,7 @@
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import "./lib/posthog";
 import { ScrollTrigger } from "./lib/gsap";
 import { useHeckler } from "./lib/presenter";
 import { Hero } from "./sections/Hero";

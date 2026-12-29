@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { say, type Line } from "../lib/presenter";
 import { pic } from "../ui";
+import { posthog } from "../lib/posthog";
 
 const CREW: { id: string; name: string; job: string; tip: string; says: Line; quote: string; color: string }[] = [
   { id: "runner", name: "Runner", job: "A small flying camera, quick and hard to hit. It closes in, winds up and dives at you.", tip: "Dodge the dive.", says: "runner1", quote: "The little ones cost the most.", color: "#d3103f" },
@@ -18,7 +19,7 @@ export function Crew() {
     o.observe(tabs.current!);
     return () => o.disconnect();
   }, []);
-  const pick = (i: number) => { setOn(i); say(CREW[i].says, true); };
+  const pick = (i: number) => { setOn(i); posthog.capture("robot_selected", { robot_id: CREW[i].id }); say(CREW[i].says, true); };
   const keys = (e: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!step) return;

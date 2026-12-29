@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import game from "virtual:game";
 import { LINES, say, turn, usePresenter } from "./lib/presenter";
 import { day } from "./lib/changelog";
+import { posthog, siteLog } from "./lib/posthog";
 
 // Old links and bookmarks still say .html. Keep that out of the address bar.
 if (/\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
@@ -16,7 +17,7 @@ export const build = game && { ...game, size: size(game.bytes), day: game.date &
 
 export function Download({ children, small }: { children?: ReactNode; small?: boolean }) {
   if (!build) return <span className={`button off ${small ? "small" : ""}`}>{small ? "Coming soon" : "Download coming soon"}</span>;
-  return <a className={`button ${small ? "small" : ""}`} href={build.url} download={build.file || true} onClick={() => say("open4", true)}>{children ?? "Download"}</a>;
+  return <a className={`button ${small ? "small" : ""}`} href={build.url} download={build.file || true} onClick={() => { posthog.capture("game_download_clicked", { button_size: small ? "small" : "large", size_label: build.size }); siteLog.info("game download started", { button_size: small ? "small" : "large", size_label: build.size }); say("open4", true); }}>{children ?? "Download"}</a>;
 }
 export const BuildFacts = () => (build ? <p className="facts">Windows, {build.size} zip{build.day && `, ${build.day}`}</p> : <p className="facts">The next Windows build is being packed.</p>);
 
@@ -42,7 +43,7 @@ export function Header({ home }: { home?: boolean }) {
         <a href="./changelog" aria-current={home ? undefined : "page"}>What&rsquo;s new</a>
       </nav>
       {home && (
-        <button type="button" className="sound" aria-pressed={on} onClick={() => turn(!on)}>
+        <button type="button" className="sound" aria-pressed={on} onClick={() => { posthog.capture("presenter_sound_toggled", { enabled: !on }); turn(!on); }}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" />{on ? <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : <path d="m16.5 9.5 5 5m0-5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />}</svg>
           <span>{on ? "Mute presenter" : "Hear presenter"}</span>
         </button>

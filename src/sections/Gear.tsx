@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useCue } from "../lib/presenter";
 import { file, pic } from "../ui";
+import { posthog } from "../lib/posthog";
 
 const GUNS = [
   { id: "m4a1", name: "M4A1", kind: "Assault rifle", text: "Fast, steady fire at any range." },
@@ -29,7 +30,7 @@ export function Gear() {
       <div className="guns">
         <ul>
           {GUNS.map((g, i) => (
-            <li key={g.id}><button type="button" aria-pressed={i === on} onClick={() => setOn(i)} onFocus={() => setOn(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>{g.name}</button></li>
+            <li key={g.id}><button type="button" aria-pressed={i === on} onClick={() => { setOn(i); posthog.capture("gun_selected", { gun_id: g.id }); }} onFocus={() => setOn(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>{g.name}</button></li>
           ))}
         </ul>
         <div className="gun" aria-live="polite">
