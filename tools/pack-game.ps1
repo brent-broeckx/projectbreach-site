@@ -7,6 +7,14 @@ $Build = (Resolve-Path $Build).Path
 $folder = (Resolve-Path (Join-Path $PSScriptRoot '..\download')).Path
 if (-not (Test-Path (Join-Path $Build 'Breach.exe'))) { throw "No Breach.exe in $Build" }
 
+# A test build has a cheat menu in it (projectbreach/Assets/Breach/Runtime/DevMenu.cs). It must never reach the site.
+foreach ($code in 'Breach_Data\Managed\Breach.Runtime.dll', 'Breach_Data\il2cpp_data\Metadata\global-metadata.dat') {
+    $code = Join-Path $Build $code
+    if ((Test-Path $code) -and [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($code)).Contains('BreachDevMenu')) {
+        throw "$Build is a local build with the test menu in it. Make a release build first: bash Tools/BuildGame.sh"
+    }
+}
+
 # Unity changes this file last. A build that is still being written must not be packed.
 $stamp = (Get-Item (Join-Path $Build 'Breach_Data\globalgamemanagers')).LastWriteTime
 if (((Get-Date) - $stamp).TotalMinutes -lt 2) { throw 'This build changed less than two minutes ago. Wait until Unity is done.' }
