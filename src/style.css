@@ -248,10 +248,11 @@ h2 { font-size: clamp(4rem, 11vw, 12.5rem); }
   html { font-size: 1.0625rem; }
   .bar { gap: 0.3rem; }
   .button.small { padding: 0.62rem 1rem 0.66rem; }
+  .mark { font-size: min(1.75rem, 5.3vw); }
   .bar.first .mark { display: none; }
   .bar.first nav { margin-left: 0; margin-right: auto; }
   .bar:not(.first) nav { display: none; }
-  .bar:not(.first) .sound { margin-left: auto; }
+  .bar:not(.first) :is(.sound, nav + .button) { margin-left: auto; }
   .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sound { min-width: 2.75rem; justify-content: center; }
   .log ~ *, .bar { --bar: 4rem; }

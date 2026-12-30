@@ -35,7 +35,7 @@ export function Header({ home }: { home?: boolean }) {
   const to = home ? "" : "./";
   return (
     <header className={`bar ${at}`}>
-      <a className="mark" href={home ? "#top" : "./"}>Project Breach</a>
+      <a className="mark" href={home ? "#top" : "./"}>Please Remain Alive</a>
       <nav aria-label="Main">
         <a href={`${to}#arena`}>The arena</a>
         <a href={`${to}#crew`}>The robots</a>
@@ -62,7 +62,7 @@ export function Captions() {
 export function Footer() {
   return (
     <footer className="foot">
-      <p>Project Breach is a single-player game in development. The pictures on this page are renders of the game&rsquo;s own models. Things will still change.</p>
+      <p>Please Remain Alive is a single-player game in development. The pictures on this page are renders of the game&rsquo;s own models. Things will still change.</p>
       <p><a href="./changelog">Changelog</a><a href="#top">Back to the top</a></p>
     </footer>
   );

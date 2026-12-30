@@ -14,7 +14,7 @@ export function Hero() {
     <section className="hero" id="top" data-stage onPointerMove={follow} onPointerDown={(e) => { if (!(e.target as HTMLElement).closest("a, button")) say("drone1", !said.current); said.current = true; }}>
       <img className="stage" src={file("img/hero.webp")} alt="" fetchPriority="high" />
       <div ref={light} className="spot" aria-hidden="true" />
-      <h1 className="hidden">Project Breach</h1>
+      <h1 className="hidden">Please Remain Alive</h1>
       <div className="pitch">
         <p className="picked">You didn&rsquo;t audition. <br />You were picked.</p>
         <div>

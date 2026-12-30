@@ -1,4 +1,4 @@
-# Project Breach website
+# Please Remain Alive website
 
 ```
 npm install
@@ -51,6 +51,7 @@ The rest is copied from `Runtime/Acres*.cs`, so change it there too when the map
 ## The top of the page
 
 A still picture (`public/img/hero.webp`) with a light that follows the pointer. It was a live 3D scene, which was far too heavy for a web page.
+`node tools/hero.mjs` makes that picture and `public/share.jpg`, the one people see when the site is shared, from the scene in `tools/hero`.
 
 ## What stays off the site
 
