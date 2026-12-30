@@ -12,7 +12,7 @@ export function Enter() {
         <h2 id="enter-title">Your street <br />is ready</h2>
         <Download>Download the game</Download>
         <BuildFacts />
-        <p className="enter-how">Unzip it anywhere and run Breach.exe. There is nothing to install, and there is no exit.</p>
+        <p className="enter-how">Unzip it anywhere and run pleaseremainalive.exe. There is nothing to install, and there is no exit.</p>
       </div>
     </section>
   );

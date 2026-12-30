@@ -13,7 +13,7 @@ Put a zip of the game in `download/`. The newest `.zip` in there is what the but
 Or let the site zip the last finished build for you:
 
 ```
-npm run pack-game                               # projectbreach/Builds/ProjectBreach
+npm run pack-game                               # the newest projectbreach/Builds/please-remain-alive_<version>
 npm run pack-game -- -Build C:\path\to\build    # another build folder
 ```
 
@@ -24,7 +24,7 @@ The zip is about 1 GB and many web hosts refuse files that large. If yours does,
 Keep the zip in `download/`, because the size and date still come from it:
 
 ```powershell
-$env:DOWNLOAD_URL = 'https://example.com/ProjectBreach.zip'; npm run build
+$env:DOWNLOAD_URL = 'https://example.com/please-remain-alive.zip'; npm run build
 ```
 
 ## Publishing
