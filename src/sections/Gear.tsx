@@ -4,11 +4,11 @@ import { file, pic } from "../ui";
 import { posthog } from "../lib/posthog";
 
 const GUNS = [
-  { id: "m4a1", name: "M4A1", kind: "Assault rifle", text: "Fast, steady fire at any range." },
-  { id: "hk416", name: "HK416", kind: "Automatic rifle", text: "Heavier rounds, more climb. Takes a 60-round drum." },
-  { id: "mp5a3", name: "MP5A3", kind: "Submachine gun", text: "Quick to the shoulder and light on recoil. Best up close." },
-  { id: "mosin", name: "Mosin-Nagant", kind: "Bolt-action rifle", text: "One heavy round at a time. Fit the 6x scope for long range." },
-  { id: "spas12", name: "SPAS-12", kind: "Pump shotgun", text: "Clears a room up close. Loads one shell at a time." },
+  { id: "m4a1", name: "Hollis C5", kind: "Assault rifle", text: "Fast, steady fire at any range." },
+  { id: "hk416", name: "Lenz 46", kind: "Automatic rifle", text: "Heavier rounds, more climb. Takes a 60-round drum." },
+  { id: "mp5a3", name: "Lenz Nine", kind: "Submachine gun", text: "Quick to the shoulder and light on recoil. Best up close." },
+  { id: "mosin", name: "Zimin 94", kind: "Bolt-action rifle", text: "One heavy round at a time. Fit the 6x scope for long range." },
+  { id: "spas12", name: "Galvani 12", kind: "Pump shotgun", text: "Clears a room up close. Loads one shell at a time." },
 ];
 const TRICKS = [
   ["dash", "Dash", "Four and a half meters, any direction."],
